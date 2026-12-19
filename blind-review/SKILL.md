@@ -26,6 +26,8 @@ Promised features: <list>
 Code: <root path>. Run it locally: <command>, on <scratch target>. Never touch the live site or live data, never deploy, never create or change cloud resources, never edit project files. Put your scripts and screenshots in <scratch folder>/review/.
 Budget: <paid calls>.
 
+Rule zero: no run, no finding. Reading the code tells you where to probe; only an observed result is CONFIRMED. If the browser cannot run, say so at the top of the report.
+
 Do all of this:
 1. Read every source file (backend, frontend, config, infra). Not a keyword scan.
 2. RUN it: start the server and drive it with a headless browser (for example Playwright; for media apps, Chromium flags --autoplay-policy=no-user-gesture-required --disable-audio-output, and fake media through add_init_script if needed). Exercise every promised feature end to end.
@@ -36,8 +38,10 @@ Do all of this:
 7. Take screenshots of anything visual you report.
 8. Clean up everything you created.
 
+Do not flag safe patterns that only look unsafe: escaped output, an id the server checks against the session, data that is public by design per the feature list, a legitimate default value, an endpoint that ignores a repeat submit. Style nits and "could be nicer" opinions go in B, not A.
+
 Report:
-A. Defects, ranked critical / high / medium / low. Each: what happens, exact steps to reproduce, evidence (output, screenshot path), file:line, suggested fix. Mark each CONFIRMED (you reproduced it) or SUSPECTED (read only).
+A. Defects, ranked critical / high / medium / low. Each: what happens, numbered steps to reproduce, expected vs actual, evidence (output, screenshot path), file:line, suggested fix. Mark each CONFIRMED (reproduced twice from a fresh browser context) or SUSPECTED (read only, or could not trigger, with the reason).
 B. Usability and design improvements, ranked by value to the end user.
 C. What you checked and found working (one line each), so gaps in coverage are visible.
 D. What you could not test and why.
